@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>html,body{margin:0;background:#fff;height:100%}</style>
+  <script>
+(function(){
+  var RAW = {"https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP._BF2jL6kA3q44G3Wa81SzAHaFG%26pid%3DApi&f=1": "../../img/1.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2F4.bp.blogspot.com%2F-PFWH1Snjivc%2FTcOvq6r_FTI%2FAAAAAAAAARk%2FNM2FU-pG0qQ%2Fs1600%2F1304571150958.png&f=1&nofb=1": "../../img/2.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.ytimg.com%2Fvi%2FPaeygRScL0E%2Fmaxresdefault.jpg&f=1&nofb=1": "../../img/3.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.ytimg.com%2Fvi%2FxgTwHQjQsPc%2Fmaxresdefault.jpg&f=1&nofb=1": "../../img/4.jpg", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB2GKcN_GTAJ7vohaVhLFt9l6C2gw1O27ES1sjOg26eN6GuTOh&s": "../../img/9.jpg", "https://avatars2.githubusercontent.com/u/40769429?s=460&u=7115f4b58546c332f4c1e87f6adb3f59e9b0e33e&v=4": "../../img/13.png", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthumbs.dreamstime.com%2Fb%2Fyucca-palm-tree-pot-young-plant-many-green-leaves-black-background-56128357.jpg&f=1&nofb=1": "../../img/17.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.JFgsTmvtbPDns-TCz-ODDAHaHU%26pid%3DApi&f=1": "../../img/18.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.eaT88sXgiX3gdykfhLql3AHaGL%26pid%3DApi&f=1": "../../img/20.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.tGDBIrgaP_46hT97G1lbtAHaFk%26pid%3DApi&f=1": "../../img/21.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.ZjbomSO4TuKN5dLmS-hNAgHaLF%26pid%3DApi&f=1": "../../img/22.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.hPaZvWh6F6q_Ee6hj7H6AQHaHa%26pid%3DApi&f=1": "../../img/23.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.ViRJq1rUVoi3LkhaStgZZgHaI6%26pid%3DApi&f=1": "../../img/24.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse3.mm.bing.net%2Fth%3Fid%3DOIP.xnQ1AYzf2UNiCgLXQmlZnQHaF6%26pid%3DApi&f=1": "../../img/25.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.taUCMcBEGVQm6u7Vy2r0SwHaHt%26pid%3DApi&f=1": "../../img/26.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse1.mm.bing.net%2Fth%3Fid%3DOIP.x8rA96tab3WKbA4qPCCcBAHaJw%26pid%3DApi&f=1": "../../img/27.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse2.mm.bing.net%2Fth%3Fid%3DOIP.I6kjbmEKGmPAip065-f4QQHaHo%26pid%3DApi&f=1": "../../img/28.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Ftse4.mm.bing.net%2Fth%3Fid%3DOIP.AkOGuonRuEc4O8pkN7TZDwHaE8%26pid%3DApi&f=1": "../../img/30.jpg", "https://www.thefamouspeople.com/profiles/images/edward-snowden-5.jpg": "../../img/31.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fi.pinimg.com%2Foriginals%2F9b%2Fa0%2Fc7%2F9ba0c7c67ff533d3469b6d27c481f377.jpg&f=1&nofb=1": "../../img/32.jpg", "https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.eatingeurope.com%2Fwp-content%2Fuploads%2F2018%2F06%2FAmsterdam-canals-in-springtime.jpg&f=1&nofb=1": "../../img/34.jpg", "https://www.californiabeaches.com/wp-content/uploads/2014/09/bigs-Chimney-Rock-Beach-Point-Reyes-National-Seashore-CA-160900316-Large.jpg": "../../img/36.jpg", "https://raw.githubusercontent.com/Biuni/PokemonGO-Pokedex/master/pokedex.json": "../../poke/pokedex.json"}, M = {};
+  function k(u){ try { u = new URL(u, document.baseURI).href; } catch(e){} try { return decodeURIComponent(u); } catch(e){ return u; } }
+  for (var u in RAW) M[k(u)] = RAW[u];
+  function map(u){
+    if (typeof u !== 'string') return u;
+    var hit = M[k(u)]; if (hit) return hit;
+    var m = u.match(/^https?:\/\/www\.serebii\.net\/pokemongo\/pokemon\/(\d{3})\.png$/);
+    return m ? '../../poke/' + m[1] + '.png' : u;
+  }
+  var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+  Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, enumerable: d.enumerable,
+    get: d.get, set: function(v){ d.set.call(this, map(String(v))); } });
+  var sa = Element.prototype.setAttribute;
+  Element.prototype.setAttribute = function(n, v){ if (this instanceof HTMLImageElement && String(n).toLowerCase() === 'src') v = map(String(v)); return sa.call(this, n, v); };
+  var f = window.fetch;
+  window.fetch = function(i, o){
+    if (typeof i === 'string') i = map(i);
+    else if (i instanceof URL) i = map(i.href);
+    else if (i && i.url && map(i.url) !== i.url) i = map(i.url);
+    return f.call(this, i, o);
+  };
+  var xo = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(){ var a = Array.prototype.slice.call(arguments); a[1] = map(String(a[1])); return xo.apply(this, a); };
+})();
+</script>
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A new Flutter project.">
+
+  
+  
+
+  
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="payments_app_ui">
+
+  
+
+  <title>payments_app_ui</title>
+</head>
+<body>
+  
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
