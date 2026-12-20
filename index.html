@@ -141,19 +141,10 @@
   .ui b{display:block;font-weight:700;font-size:1rem}
   .ui figcaption span{font-size:.84rem;color:var(--muted)}
   @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
-  /* Live Flutter demos: tap a kit app to run the real web build inside its phone */
+  /* Flutter-UI-Kit apps: a short clip recorded from the real web build plays on its own inside the phone */
   .kit .view{position:relative}
-  .kit .run{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%;border:0;background:linear-gradient(transparent 62%,rgba(14,16,21,.42));cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
-  .kit .run span{display:inline-flex;align-items:center;gap:7px;background:var(--tomato);color:#fff;font-weight:700;font-size:.8rem;padding:8px 14px 8px 11px;border-radius:999px;box-shadow:0 10px 22px -10px rgba(255,79,46,.85);transition:transform .15s}
-  .kit .run span::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #fff}
-  .kit .run:hover span{transform:scale(1.06)}
-  .kit .live{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;transform:scale(var(--s,1));background:#fff;opacity:0;transition:opacity .35s}
-  .kit.on .live.ready{opacity:1}
-  .kit .wait{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(255,255,255,.55);border-top-color:var(--tomato);animation:spin .8s linear infinite;box-shadow:0 0 0 999px rgba(14,16,21,.28)}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  .kit .stop{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;border-radius:50%;border:0;background:rgba(14,16,21,.72);color:#fff;font-size:17px;line-height:30px;cursor:pointer}
-  .kit.on .run{display:none}
-  .kit figcaption span.on{color:var(--tomato);font-weight:700}
+  .kit .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+  .kit .clip.ready{opacity:1}
   .feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
   .feat h3{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:12px}
   .feat p{opacity:.85;max-width:52ch}
@@ -164,7 +155,7 @@
   @media(max-width:700px){.feat{grid-template-columns:minmax(0,1fr)}.feat>.ph{max-width:280px;width:100%;margin:0 auto}}
 
   /* Demo app (our own take on the folder-tab header), drawn at 360 px wide and scaled */
-  .slot{position:relative;width:100%;aspect-ratio:360/778;overflow:hidden}
+  .slot{position:relative;width:100%;aspect-ratio:360/778;overflow:hidden;pointer-events:none}
   .app{position:absolute;left:0;top:0;width:360px;height:778px;transform-origin:0 0;display:flex;flex-direction:column;background:#FFFBF5;color:#2A1A10;font-size:14px;line-height:1.35;--hdr:#6B3E26;--pnl:#F6EDE4;--onp:#3B2416;text-align:left}
   .app .ahd{background:var(--hdr);color:#fff;padding:12px 18px 4px;display:flex;justify-content:space-between;align-items:center}
   .app .ahd small{display:block;font-size:12px;opacity:.82;font-weight:600}
@@ -300,7 +291,7 @@
     <div class="head reveal">
       <div class="label">Portfolio</div>
       <h2>Recent work</h2>
-      <p>Flutter apps I've designed and built, from live client projects to my own concepts. Every screen runs on iOS and Android, and the Flutter-UI-Kit apps run right here: tap one to try it.</p>
+      <p>Flutter apps I've designed and built, from live client projects to my own concepts. Every screen runs on iOS and Android, and the Flutter-UI-Kit clips are recorded from the real apps.</p>
     </div>
     <div class="showcase feat reveal" id="showcase"></div>
     <div class="gallery" id="gallery"></div>
@@ -385,6 +376,7 @@
   /* ---------- Colour helpers ---------- */
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+  const CLIPS = {"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : darkMQ.matches; };
   const hex = (h, a = 1) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), a]; };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -403,6 +395,13 @@
     const m = SHOTS[src];
     return `<div class="ph"><div class="scr"><div class="sbar${isDarkColour(m.top) ? ' lt' : ''}" style="background:${m.top}">${SB}</div>` +
       `<div class="view" style="background:linear-gradient(${m.top} 50%,${m.bot} 50%)"><img src="screens/${src}" width="${m.w}" height="${m.h}" alt="${alt}" loading="lazy"></div>` +
+      `<div class="hi" style="background:${m.bot}"><i${isDarkColour(m.bot) ? ' class="lt"' : ''}></i></div></div></div>`;
+  };
+  const clipPhone = (slug, alt) => {
+    const m = CLIPS[slug];
+    return `<div class="ph"><div class="scr"><div class="sbar${isDarkColour(m.top) ? ' lt' : ''}" style="background:${m.top}">${SB}</div>` +
+      `<div class="view" style="background:linear-gradient(${m.top} 50%,${m.bot} 50%)"><img src="clips/${slug}.jpg" width="390" height="844" alt="${alt}" loading="lazy">` +
+      `<video class="clip" data-src="clips/${slug}.mp4" poster="clips/${slug}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>` +
       `<div class="hi" style="background:${m.bot}"><i${isDarkColour(m.bot) ? ' class="lt"' : ''}></i></div></div></div>`;
   };
   const demoPhone = () => `<div class="ph"><div class="scr"><div class="sbar lt" data-sbar>${SB}</div><div class="slot" data-demo></div>` +
@@ -627,7 +626,7 @@
   const demos = [];
   function mountDemo(phone){
     const slot = phone.querySelector('[data-demo]'), sbar = phone.querySelector('[data-sbar]');
-    slot.innerHTML = DEMO_HTML;
+    slot.innerHTML = DEMO_HTML; slot.inert = true; slot.setAttribute('aria-hidden', 'true');
     const app = slot.querySelector('.app'), card = app.querySelector('.hc');
     let swapToken = 0, userTouched = false, visible = false, cdLeft = 1*3600 + 42*60 + 10;
     card.innerHTML = DEMO_TABS[0].card;
@@ -662,7 +661,7 @@
     const timer = setInterval(() => {
       cdLeft = cdLeft > 0 ? cdLeft - 1 : 2*3600; tickCd();
       beat++;
-      if (beat % 3 === 0 && visible && !userTouched && !reduceMQ.matches && document.visibilityState === 'visible')
+      if (beat % 3 === 0 && visible && !reduceMQ.matches && document.visibilityState === 'visible')
         ft.select((ft.sel + 1) % DEMO_TABS.length);
     }, 1000);
     const d = { stop(){ clearInterval(timer); io.disconnect(); sizeRO.disconnect(); ft.stop(); } };
@@ -673,7 +672,7 @@
   /* ---------- Hero collage ---------- */
   const collage = document.getElementById('collage');
   collage.innerHTML = shotPhone('fk_hh_home.jpg', '') + demoPhone() + shotPhone('fk_sc_recommended.jpg', '') +
-    '<div class="chip a" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg></b> Tap the tabs, it\'s live</div>' +
+    '<div class="chip a" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg></b> Folder tabs, running live</div>' +
     '<div class="chip b" aria-hidden="true"><b>★</b> <span data-stat="stars">447</span> stars on GitHub</div>';
   mountDemo(collage.children[1]);
 
@@ -685,19 +684,19 @@
         its colour washes over the header, and the card under the search bar swaps. I first built it in Flutter for a client's
         grocery app; this is my own take on it, for a coffee shop.</p>
       <ul><li>Cone-shaped tabs, each tucked behind its neighbour</li><li>320 ms slide with a slower 520 ms colour wash</li><li>Search sits inside the open folder on every tab</li></ul>
-      <span class="try">Tap the tabs, it's live</span></div>`;
+      <span class="try">Switching tabs on its own</span></div>`;
   mountDemo(document.getElementById('showcase').querySelector('.ph'));
 
-  const FK = 'FarmersKart, client app', KIT = 'Flutter-UI-Kit, live';
-  // [screenshot, name, kind, alt, live demo folder under apps/ (Flutter-UI-Kit apps only)]
+  const FK = 'FarmersKart, client app', KIT = 'Flutter-UI-Kit';
+  // [screenshot, name, kind, alt, clip under clips/ (Flutter-UI-Kit apps only)]
   const WORK = [
     ['fk_sc_recommended.jpg','Cart recommendations',FK,'FarmersKart cart with Recommended For You carousel'],
-    ['kit_plants-shop-ui.jpg','Plant Shop',KIT,'Plant shop app with plant details and sizes','plants-shop-ui'],
+    ['kit_plants-shop-ui.jpg','Plant Shop',KIT,'Plant shop app with plant details and sizes'],
     ['fk_hh_home.jpg','Happy Hour countdown',FK,'FarmersKart home with Happy Hour countdown banner'],
     ['kit_food-ordering-app-ui.jpg','Food Ordering',KIT,'Food ordering app menu','food-ordering-app-ui'],
     ['kit_github-ui.jpg','GitHub Client',KIT,'GitHub client profile screen','github-ui'],
     ['fk_sc_save.jpg','Save for later',FK,'FarmersKart cart with Save this for later card'],
-    ['kit_payments-app.jpg','Payments',KIT,'Payments app with balance card and recent movements','payments-app'],
+    ['kit_payments-app.jpg','Payments',KIT,'Payments app with balance card and recent movements'],
     ['kit_whatsapp-ui-redesign.jpg','WhatsApp Redesign',KIT,'WhatsApp redesign chat list','whatsapp-ui-redesign'],
     ['fk_hh_listing.jpg','Happy Hour deals',FK,'FarmersKart Happy Hour product listing'],
     ['kit_music-player-app-ui.jpg','Music Player',KIT,'Music player playlist','music-player-app-ui'],
@@ -715,49 +714,18 @@
   ];
   const gallery = document.getElementById('gallery');
   gallery.innerHTML = WORK.map(([src, name, kind, alt, demo]) => demo
-    ? `<figure class="ui kit" data-demo-app="${demo}" data-name="${name}">${shotPhone(src, alt)}<figcaption><b>${name}</b><span>${kind}</span></figcaption></figure>`
+    ? `<figure class="ui kit" data-clip="${demo}">${clipPhone(demo, alt)}<figcaption><b>${name}</b><span>${kind}</span></figcaption></figure>`
     : `<figure class="ui">${shotPhone(src, alt)}<figcaption><b>${name}</b><span>${kind}</span></figcaption></figure>`).join('');
 
-  /* ---------- Live Flutter demos: the real web builds of each kit app, two running at most ---------- */
-  const running = [];
-  const fit = new ResizeObserver(es => es.forEach(e => e.target.style.setProperty('--s', e.contentRect.width / 390)));
-  const stopDemo = fig => {
-    const i = running.indexOf(fig); if (i >= 0) running.splice(i, 1);
-    fig.classList.remove('on');
-    fig.querySelectorAll('.live,.wait,.stop').forEach(el => el.remove());
-    fig.querySelector('figcaption span').textContent = KIT;
-    fig.querySelector('figcaption span').classList.remove('on');
-  };
-  const startDemo = fig => {
-    if (fig.classList.contains('on')) return;
-    while (running.length >= 2) stopDemo(running[0]);
-    running.push(fig);
-    const view = fig.querySelector('.view'), name = fig.dataset.name;
-    fig.classList.add('on');
-    fit.observe(view);
-    view.insertAdjacentHTML('beforeend', '<i class="wait" aria-hidden="true"></i>' +
-      `<iframe class="live" src="apps/${fig.dataset.demoApp}/index.html" title="${name}, live Flutter demo" loading="eager"></iframe>` +
-      `<button class="stop" type="button" aria-label="Stop the ${name} demo">×</button>`);
-    const cap = fig.querySelector('figcaption span');
-    cap.textContent = 'Starting…'; cap.classList.add('on');
-    const frame = view.querySelector('.live'), t0 = performance.now();
-    const ready = () => { frame.classList.add('ready'); view.querySelector('.wait')?.remove(); cap.textContent = 'Running live, tap around'; };
-    const poll = () => {
-      if (!frame.isConnected) return;
-      let up = false;
-      try { up = !!frame.contentDocument?.querySelector('flutter-view'); } catch (e) {}
-      if (up) setTimeout(ready, 250);
-      else if (performance.now() - t0 > 20000) ready();
-      else setTimeout(poll, 200);
-    };
-    frame.addEventListener('load', poll);
-    view.querySelector('.stop').addEventListener('click', () => stopDemo(fig));
-  };
-  gallery.querySelectorAll('.kit').forEach(fig => {
-    fig.querySelector('.view').insertAdjacentHTML('beforeend',
-      `<button class="run" type="button" aria-label="Run the ${fig.dataset.name} app live"><span>Tap to run</span></button>`);
-    fig.querySelector('.run').addEventListener('click', () => startDemo(fig));
-  });
+  /* ---------- Flutter-UI-Kit clips: load near the viewport, play only while on screen ---------- */
+  const clipIO = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting){
+      if (!v.src){ v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('ready'), { once:true }); }
+      if (!reduceMQ.matches) v.play().catch(() => {});
+    } else if (v.src) v.pause();
+  }), { rootMargin:'200px 0px' });
+  gallery.querySelectorAll('.kit .clip').forEach(v => clipIO.observe(v));
 
   /* ---------- Reveal on scroll + count-up ---------- */
   const countUp = el => {
