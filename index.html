@@ -141,7 +141,7 @@
   .ui b{display:block;font-weight:700;font-size:1rem}
   .ui figcaption span{font-size:.84rem;color:var(--muted)}
   @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
-  /* Flutter-UI-Kit apps: a short clip recorded from the real web build plays on its own inside the phone */
+  /* Entries with a clip: a short recording plays on its own inside the phone */
   .kit .view{position:relative}
   .kit .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
   .kit .clip.ready{opacity:1}
@@ -376,7 +376,7 @@
   /* ---------- Colour helpers ---------- */
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-  const CLIPS = {"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
+  const CLIPS = {"farmerskart-home":{"top":"#e7ecef","bot":"#ffffff"},"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : darkMQ.matches; };
   const hex = (h, a = 1) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), a]; };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -688,8 +688,9 @@
   mountDemo(document.getElementById('showcase').querySelector('.ph'));
 
   const FK = 'FarmersKart, client app', KIT = 'Flutter-UI-Kit';
-  // [screenshot, name, kind, alt, clip under clips/ (Flutter-UI-Kit apps only)]
+  // [screenshot, name, kind, alt, clip under clips/ (plays instead of the screenshot)]
   const WORK = [
+    ['','Animated Home',FK,'FarmersKart home screen, where folder tabs recolour the header and swap the panel below','farmerskart-home'],
     ['fk_sc_recommended.jpg','Cart recommendations',FK,'FarmersKart cart with Recommended For You carousel'],
     ['kit_plants-shop-ui.jpg','Plant Shop',KIT,'Plant shop app with plant details and sizes'],
     ['fk_hh_home.jpg','Happy Hour countdown',FK,'FarmersKart home with Happy Hour countdown banner'],
@@ -717,7 +718,7 @@
     ? `<figure class="ui kit" data-clip="${demo}">${clipPhone(demo, alt)}<figcaption><b>${name}</b><span>${kind}</span></figcaption></figure>`
     : `<figure class="ui">${shotPhone(src, alt)}<figcaption><b>${name}</b><span>${kind}</span></figcaption></figure>`).join('');
 
-  /* ---------- Flutter-UI-Kit clips: load near the viewport, play only while on screen ---------- */
+  /* ---------- Clips: load near the viewport, play only while on screen ---------- */
   const clipIO = new IntersectionObserver(es => es.forEach(e => {
     const v = e.target;
     if (e.isIntersecting){
