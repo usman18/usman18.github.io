@@ -142,9 +142,9 @@
   .ui figcaption span{font-size:.84rem;color:var(--muted)}
   @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}}
   /* Entries with a clip: a short recording plays on its own inside the phone */
-  .kit .view{position:relative}
-  .kit .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
-  .kit .clip.ready{opacity:1}
+  .view{position:relative}
+  .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
+  .clip.ready{opacity:1}
   .feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
   .feat h3{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:12px}
   .feat p{opacity:.85;max-width:52ch}
@@ -291,7 +291,7 @@
     <div class="head reveal">
       <div class="label">Portfolio</div>
       <h2>Recent work</h2>
-      <p>Flutter apps I've designed and built, from live client projects to my own concepts. Every screen runs on iOS and Android, and the Flutter-UI-Kit clips are recorded from the real apps.</p>
+      <p>Flutter apps I've designed and built, from live client projects to my own concepts. Every screen runs on iOS and Android, and the clips are recorded from the real app code.</p>
     </div>
     <div class="showcase feat reveal" id="showcase"></div>
     <div class="gallery" id="gallery"></div>
@@ -371,12 +371,12 @@
 <script>
 {
   /* ---------- Screens: size and edge colours, so every phone gets a matching status bar ---------- */
-  const SHOTS = {"fk_hh_cart.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_hh_home.jpg":{"w":600,"h":1298,"top":"#feffff","bot":"#ffffff"},"fk_hh_listing.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_hh_product.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_sc_recommended.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_sc_reorder.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_sc_save.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"fk_sc_saved_list.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#f9f9f9"},"kit_appointment-app.jpg":{"w":600,"h":1298,"top":"#f3f6ff","bot":"#fcfcfe"},"kit_chat-app.jpg":{"w":600,"h":1298,"top":"#22232a","bot":"#313340"},"kit_expense-tracker.jpg":{"w":600,"h":1298,"top":"#682cfc","bot":"#1b1832"},"kit_food-ordering-app-ui.jpg":{"w":600,"h":1298,"top":"#fafafa","bot":"#ffffff"},"kit_github-ui.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#fcfcfc"},"kit_instagram-ui-redesign.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"kit_music-player-app-ui.jpg":{"w":600,"h":1298,"top":"#353036","bot":"#544752"},"kit_payments-app-ui.jpg":{"w":600,"h":1298,"top":"#186049","bot":"#f8f6f5"},"kit_payments-app.jpg":{"w":600,"h":1298,"top":"#3a3a3a","bot":"#3a3a3a"},"kit_plants-shop-ui.jpg":{"w":600,"h":1298,"top":"#0a2129","bot":"#fafafa"},"kit_pokemon-app.jpg":{"w":600,"h":1298,"top":"#1e88e5","bot":"#b0d0ed"},"kit_tour-info-app.jpg":{"w":600,"h":1298,"top":"#b5b7b7","bot":"#090a0a"},"kit_whatsapp-ui-redesign.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"}};
+  const SHOTS = {"kit_appointment-app.jpg":{"w":600,"h":1298,"top":"#f3f6ff","bot":"#fcfcfe"},"kit_chat-app.jpg":{"w":600,"h":1298,"top":"#22232a","bot":"#313340"},"kit_expense-tracker.jpg":{"w":600,"h":1298,"top":"#682cfc","bot":"#1b1832"},"kit_food-ordering-app-ui.jpg":{"w":600,"h":1298,"top":"#fafafa","bot":"#ffffff"},"kit_github-ui.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#fcfcfc"},"kit_instagram-ui-redesign.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"},"kit_music-player-app-ui.jpg":{"w":600,"h":1298,"top":"#353036","bot":"#544752"},"kit_payments-app-ui.jpg":{"w":600,"h":1298,"top":"#186049","bot":"#f8f6f5"},"kit_payments-app.jpg":{"w":600,"h":1298,"top":"#3a3a3a","bot":"#3a3a3a"},"kit_plants-shop-ui.jpg":{"w":600,"h":1298,"top":"#0a2129","bot":"#fafafa"},"kit_pokemon-app.jpg":{"w":600,"h":1298,"top":"#1e88e5","bot":"#b0d0ed"},"kit_tour-info-app.jpg":{"w":600,"h":1298,"top":"#b5b7b7","bot":"#090a0a"},"kit_whatsapp-ui-redesign.jpg":{"w":600,"h":1298,"top":"#ffffff","bot":"#ffffff"}};
 
   /* ---------- Colour helpers ---------- */
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-  const CLIPS = {"farmerskart-home":{"top":"#e7ecef","bot":"#ffffff"},"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
+  const CLIPS = {"farmerskart-home":{"top":"#e7ecef","bot":"#ffffff"},"farmerskart-shop":{"top":"#fff9fe","bot":"#ffffff"},"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : darkMQ.matches; };
   const hex = (h, a = 1) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), a]; };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -671,7 +671,7 @@
 
   /* ---------- Hero collage ---------- */
   const collage = document.getElementById('collage');
-  collage.innerHTML = shotPhone('fk_hh_home.jpg', '') + demoPhone() + shotPhone('fk_sc_recommended.jpg', '') +
+  collage.innerHTML = clipPhone('farmerskart-shop', '') + demoPhone() + shotPhone('kit_food-ordering-app-ui.jpg', '') +
     '<div class="chip a" aria-hidden="true"><b><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/></svg></b> Folder tabs, running live</div>' +
     '<div class="chip b" aria-hidden="true"><b>★</b> <span data-stat="stars">447</span> stars on GitHub</div>';
   mountDemo(collage.children[1]);
@@ -691,27 +691,20 @@
   // [screenshot, name, kind, alt, clip under clips/ (plays instead of the screenshot)]
   const WORK = [
     ['','Animated Home',FK,'FarmersKart home screen, where folder tabs recolour the header and swap the panel below','farmerskart-home'],
-    ['fk_sc_recommended.jpg','Cart recommendations',FK,'FarmersKart cart with Recommended For You carousel'],
+    ['','Happy Hour Order',FK,'FarmersKart shopping flow: Happy Hour deals with a live countdown, cart recommendations, saving and reordering a cart, checkout, and the order placed animation','farmerskart-shop'],
     ['kit_plants-shop-ui.jpg','Plant Shop',KIT,'Plant shop app with plant details and sizes'],
-    ['fk_hh_home.jpg','Happy Hour countdown',FK,'FarmersKart home with Happy Hour countdown banner'],
     ['kit_food-ordering-app-ui.jpg','Food Ordering',KIT,'Food ordering app menu','food-ordering-app-ui'],
     ['kit_github-ui.jpg','GitHub Client',KIT,'GitHub client profile screen','github-ui'],
-    ['fk_sc_save.jpg','Save for later',FK,'FarmersKart cart with Save this for later card'],
     ['kit_payments-app.jpg','Payments',KIT,'Payments app with balance card and recent movements'],
     ['kit_whatsapp-ui-redesign.jpg','WhatsApp Redesign',KIT,'WhatsApp redesign chat list','whatsapp-ui-redesign'],
-    ['fk_hh_listing.jpg','Happy Hour deals',FK,'FarmersKart Happy Hour product listing'],
     ['kit_music-player-app-ui.jpg','Music Player',KIT,'Music player playlist','music-player-app-ui'],
     ['kit_pokemon-app.jpg','Pokédex',KIT,'Pokédex list of Pokémon','pokemon-app'],
-    ['fk_sc_saved_list.jpg','Saved carts',FK,'FarmersKart saved carts list'],
     ['kit_chat-app.jpg','Chat App',KIT,'Chat app with stories and messages','chat-app'],
     ['kit_payments-app-ui.jpg','Send Money',KIT,'Send money screen with amount slider','payments-app-ui'],
-    ['fk_hh_product.jpg','Offer timer',FK,'FarmersKart Happy Hour product detail'],
     ['kit_expense-tracker.jpg','Expense Tracker',KIT,'Expense tracker weekly savings','expense-tracker'],
     ['kit_instagram-ui-redesign.jpg','Instagram Redesign',KIT,'Instagram redesign feed','instagram-ui-redesign'],
-    ['fk_sc_reorder.jpg','One-tap reorder',FK,'FarmersKart reorder screen with product selection'],
     ['kit_tour-info-app.jpg','Travel Guide',KIT,'Travel guide for Spring in Amsterdam','tour-info-app'],
-    ['kit_appointment-app.jpg','Doctor Appointments',KIT,'Doctor appointment requests','appointment-app'],
-    ['fk_hh_cart.jpg','Cart savings',FK,'FarmersKart cart with Happy Hour discounts and savings summary']
+    ['kit_appointment-app.jpg','Doctor Appointments',KIT,'Doctor appointment requests','appointment-app']
   ];
   const gallery = document.getElementById('gallery');
   gallery.innerHTML = WORK.map(([src, name, kind, alt, demo]) => demo
@@ -726,7 +719,7 @@
       if (!reduceMQ.matches) v.play().catch(() => {});
     } else if (v.src) v.pause();
   }), { rootMargin:'200px 0px' });
-  gallery.querySelectorAll('.kit .clip').forEach(v => clipIO.observe(v));
+  document.querySelectorAll('.clip').forEach(v => clipIO.observe(v));
 
   /* ---------- Reveal on scroll + count-up ---------- */
   const countUp = el => {
