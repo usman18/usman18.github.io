@@ -145,6 +145,8 @@
   .view{position:relative}
   .clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .35s}
   .clip.ready{opacity:1}
+  /* Clips with cues recolour the phone's own strips, e.g. black while the app is full screen */
+  .ph:has([data-cues]) :is(.sbar,.hi){transition:background-color .15s,color .15s}
   .feat{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
   .feat h3{font-weight:800;font-size:clamp(1.6rem,3.4vw,2.3rem);margin-bottom:12px}
   .feat p{opacity:.85;max-width:52ch}
@@ -376,7 +378,7 @@
   /* ---------- Colour helpers ---------- */
   const darkMQ = matchMedia('(prefers-color-scheme: dark)');
   const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
-  const CLIPS = {"farmerskart-home":{"top":"#e7ecef","bot":"#ffffff"},"farmerskart-shop":{"top":"#fff9fe","bot":"#ffffff"},"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
+  const CLIPS = {"farmerskart-home":{"top":"#e7ecef","bot":"#ffffff"},"farmerskart-shop":{"top":"#fff9fe","bot":"#ffffff"},"live-camera-viewer":{"top":"#ffffff","bot":"#ffffff","cues":[[8.12,14.42,"#000000","#000000"]]},"camera-setup":{"top":"#ffffff","bot":"#ffffff","cues":[[7.17,9.6,"#757575","#ffffff"],[9.6,9.92,"#9b9b9b","#9b9b9b"],[11.37,18.62,"#757575","#ffffff"],[30.07,30.48,"#9b9b9b","#9b9b9b"]]},"pokemon-app":{"top":"#1f88e6","bot":"#adceeb"},"food-ordering-app-ui":{"top":"#fafafa","bot":"#ffffff"},"appointment-app":{"top":"#f3f6fe","bot":"#eceff9"},"expense-tracker":{"top":"#692cfc","bot":"#1a1832"},"chat-app":{"top":"#212329","bot":"#313441"},"music-player-app-ui":{"top":"#353036","bot":"#544752"},"instagram-ui-redesign":{"top":"#ffffff","bot":"#fefefe"},"tour-info-app":{"top":"#a5a8aa","bot":"#080a09"},"payments-app-ui":{"top":"#18604a","bot":"#f8f6f5"},"github-ui":{"top":"#ffffff","bot":"#fafafa"},"whatsapp-ui-redesign":{"top":"#ffffff","bot":"#ffffff"}};
   const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === 'dark' : darkMQ.matches; };
   const hex = (h, a = 1) => { h = h.replace('#',''); return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), a]; };
   const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -401,7 +403,7 @@
     const m = CLIPS[slug];
     return `<div class="ph"><div class="scr"><div class="sbar${isDarkColour(m.top) ? ' lt' : ''}" style="background:${m.top}">${SB}</div>` +
       `<div class="view" style="background:linear-gradient(${m.top} 50%,${m.bot} 50%)"><img src="clips/${slug}.jpg" width="390" height="844" alt="${alt}" loading="lazy">` +
-      `<video class="clip" data-src="clips/${slug}.mp4" poster="clips/${slug}.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>` +
+      `<video class="clip" data-src="clips/${slug}.mp4" poster="clips/${slug}.jpg" muted loop playsinline preload="none" aria-hidden="true"${m.cues ? ` data-cues="${slug}"` : ''}></video></div>` +
       `<div class="hi" style="background:${m.bot}"><i${isDarkColour(m.bot) ? ' class="lt"' : ''}></i></div></div></div>`;
   };
   const demoPhone = () => `<div class="ph"><div class="scr"><div class="sbar lt" data-sbar>${SB}</div><div class="slot" data-demo></div>` +
@@ -692,6 +694,8 @@
   const WORK = [
     ['','Animated Home',FK,'FarmersKart home screen, where folder tabs recolour the header and swap the panel below','farmerskart-home'],
     ['','Happy Hour Order',FK,'FarmersKart shopping flow: Happy Hour deals with a live countdown, cart recommendations, saving and reordering a cart, checkout, and the order placed animation','farmerskart-shop'],
+    ['','Camera Setup','Client app, sample data','Adding a camera: picking a model, setup steps, Wi-Fi password, a QR code with an animated guide to scanning it, live connection status, then naming it','camera-setup'],
+    ['','Live Camera Viewer','Client app, sample footage','Home camera app: a live grid of four cameras, then one camera opened with sound, talk-back, zoom and a full-screen view that slides left and right','live-camera-viewer'],
     ['kit_plants-shop-ui.jpg','Plant Shop',KIT,'Plant shop app with plant details and sizes'],
     ['kit_food-ordering-app-ui.jpg','Food Ordering',KIT,'Food ordering app menu','food-ordering-app-ui'],
     ['kit_github-ui.jpg','GitHub Client',KIT,'GitHub client profile screen','github-ui'],
@@ -720,6 +724,23 @@
     } else if (v.src) v.pause();
   }), { rootMargin:'200px 0px' });
   document.querySelectorAll('.clip').forEach(v => clipIO.observe(v));
+
+  /* ---------- Clip cues: [from, to, top, bottom] recolours the phone's strips for exactly that long ---------- */
+  document.querySelectorAll('.clip[data-cues]').forEach(v => {
+    const m = CLIPS[v.dataset.cues], ph = v.closest('.ph'), top = ph.querySelector('.sbar'), bot = ph.querySelector('.hi');
+    let was;
+    const cue = () => {
+      const c = m.cues.find(([from, to]) => v.currentTime >= from && v.currentTime < to);
+      if (c === was) return;
+      was = c;
+      top.style.background = c ? c[2] : m.top;
+      top.style.color = c ? '#000' : '';   // unseen on black, as in full screen; readable on a dimmed strip
+      bot.style.background = c ? c[3] : m.bot;
+      bot.firstElementChild.classList.toggle('lt', (c ? c[3] : m.bot) === '#000000');
+    };
+    v.addEventListener('timeupdate', cue);
+    if (v.requestVideoFrameCallback){ const each = () => { cue(); v.requestVideoFrameCallback(each); }; v.requestVideoFrameCallback(each); }
+  });
 
   /* ---------- Reveal on scroll + count-up ---------- */
   const countUp = el => {
